@@ -379,29 +379,99 @@
       color: var(--text-muted);
     }
 
-    /* Cards Grid */
+    /* Cards Grid with Cover Photos & Zine Typographic Fallback */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 16px;
+      gap: 18px;
       padding: 12px 0 64px;
     }
 
     .card {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
+      overflow: hidden;
       transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       border-color: var(--accent);
       box-shadow: var(--shadow);
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: #131318;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.04);
+    }
+
+    .card-zine-cover {
+      width: 100%;
+      height: 100%;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background:
+        radial-gradient(rgba(124, 58, 237, 0.18) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(23, 23, 29, 0.95) 75%);
+      background-size: 14px 14px, 100% 100%;
+    }
+
+    body.light .card-zine-cover {
+      background:
+        radial-gradient(rgba(88, 28, 135, 0.12) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(88, 28, 135, 0.12) 0%, #f5f2ed 78%);
+      background-size: 14px 14px, 100% 100%;
+    }
+
+    .zine-cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--badge-text);
+      text-transform: uppercase;
+    }
+
+    .zine-cover-year {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--accent);
+      opacity: 0.42;
+      align-self: flex-end;
+    }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 20px 20px;
     }
 
     .card-top {
@@ -409,7 +479,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .card-cat {
@@ -440,7 +510,7 @@
       font-size: 12.5px;
       color: var(--text-muted);
       word-break: break-all;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .card-link {
@@ -582,28 +652,28 @@
     }
 
     const CATEGORIES = [
-      { id: "all", label: "全部作品" },
-      { id: "daily", label: "穿搭「起點日著」" },
-      { id: "guide", label: "人物＆城市「起點帶路」" },
-      { id: "brand", label: "品牌故事「起點搜查線」" },
-      { id: "drama", label: "影視穿搭「起點解劇」" },
-      { id: "print", label: "紙本作品｜請看作者 IG" }
+      { id: "all", label: "全部作品", code: "ALL" },
+      { id: "daily", label: "穿搭「起點日著」", code: "DAILY STYLE" },
+      { id: "guide", label: "人物＆城市「起點帶路」", code: "CITY GUIDE" },
+      { id: "brand", label: "品牌故事「起點搜查線」", code: "BRAND STORY" },
+      { id: "drama", label: "影視穿搭「起點解劇」", code: "DRAMA STYLE" },
+      { id: "print", label: "紙本作品｜請看作者 IG", code: "PRINT ARCHIVE" }
     ];
 
     const ITEMS = [
       // 穿搭「起點日著」 (12)
-      { cat: "daily", date: "2026-11-24", title: "Millet × Go Wild 2026 戶外機能穿搭企劃", url: "https://keedan.com/track/2026/11/24/millet-go-wild-styling-2026/" },
+      { cat: "daily", date: "2026-11-24", title: "Millet × Go Wild 2026 戶外機能穿搭企劃", url: "https://keedan.com/track/2026/11/24/millet-go-wild-styling-2026/", img: "https://keedan.com/track/files/2026/11/millet-10.jpg" },
       { cat: "daily", date: "2026-11-06", title: "CHUMS 2026 FW 露營與日常混搭造型", url: "https://keedan.com/track/2026/11/06/chums-styling-2026-fw/" },
-      { cat: "daily", date: "2026-10-15", title: "Kodak Apparel 2026 造型指南", url: "https://keedan.com/track/2026/10/15/kodak-apparel-yizhen-styling-guide-2026/" },
-      { cat: "daily", date: "2026-10-08", title: "A Day in Barbour 2026 經典油布夾克日常", url: "https://keedan.com/track/2026/10/08/wayne-huang-a-day-in-barbour-2026/" },
-      { cat: "daily", date: "2026-09-28", title: "GU Sweat 2026 FW 棉質單品一週穿搭", url: "https://keedan.com/track/2026/09/28/gu-sweat-ootd-2026-fw/" },
-      { cat: "daily", date: "2026-08-31", title: "Kodak Apparel 中山街頭風格實穿", url: "https://keedan.com/track/2026/08/31/kodak-apparel-zhongshan-street-style/" },
+      { cat: "daily", date: "2026-10-15", title: "Kodak Apparel 2026 造型指南", url: "https://keedan.com/track/2026/10/15/kodak-apparel-yizhen-styling-guide-2026/", img: "https://keedan.com/track/files/2026/10/kodak-apparel-kodak-30.jpg" },
+      { cat: "daily", date: "2026-10-08", title: "A Day in Barbour 2026 經典油布夾克日常", url: "https://keedan.com/track/2026/10/08/wayne-huang-a-day-in-barbour-2026/", img: "https://keedan.com/track/files/2026/10/barbour-a-day-0834.jpg" },
+      { cat: "daily", date: "2026-09-28", title: "GU Sweat 2026 FW 棉質單品一週穿搭", url: "https://keedan.com/track/2026/09/28/gu-sweat-ootd-2026-fw/", img: "https://keedan.com/track/files/2026/09/gu-sweat-21.jpg" },
+      { cat: "daily", date: "2026-08-31", title: "Kodak Apparel 中山街頭風格實穿", url: "https://keedan.com/track/2026/08/31/kodak-apparel-zhongshan-street-style/", img: "https://keedan.com/track/files/2026/08/kodak-b-6-800x534.jpg" },
       { cat: "daily", date: "2026-06-30", title: "New Era 帽款搭配指南：59FIFTY、9FORTY、9TWENTY", url: "https://keedan.com/track/2026/06/30/new-era-cap-styling-5950-940-920/" },
       { cat: "daily", date: "2026-06-29", title: "Green Escape Plan：Go Wild、CHUMS、Millet、Cobmaster 戶外造型", url: "https://keedan.com/track/2026/06/29/green-escape-plan-go-wild-chums-millet-cobmaster/" },
-      { cat: "daily", date: "2026-05-19", title: "Oakley 外套與眼鏡 2026 機能街頭造型", url: "https://keedan.com/track/2026/05/19/oakley-jacket-eyewaer-ootd-2026/" },
-      { cat: "daily", date: "2024-11-08", title: "RVCA 溫度系街頭層次穿搭", url: "https://keedan.com/track/2024/11/08/outfit-temperature-rvca/" },
-      { cat: "daily", date: "2023-05-17", title: "PUMA 雙人運動街頭造型企劃", url: "https://keedan.com/track/2023/05/17/double-puma-team/" },
-      { cat: "daily", date: "2020-10-19", title: "UNIQLO T-Shirt 與日常衛衣實穿指南", url: "https://keedan.com/track/2020/10/19/dailywear-uniqlo-t/" },
+      { cat: "daily", date: "2026-05-19", title: "Oakley 外套與眼鏡 2026 機能街頭造型", url: "https://keedan.com/track/2026/05/19/oakley-jacket-eyewaer-ootd-2026/", img: "https://keedan.com/track/files/2026/05/Oakley-eyewear-2-2.jpg" },
+      { cat: "daily", date: "2024-11-08", title: "RVCA 溫度系街頭層次穿搭", url: "https://keedan.com/track/2024/11/08/outfit-temperature-rvca/", img: "https://keedan.com/track/files/2024/11/rvca-11.jpg" },
+      { cat: "daily", date: "2023-05-17", title: "PUMA 雙人運動街頭造型企劃", url: "https://keedan.com/track/2023/05/17/double-puma-team/", img: "https://keedan.com/track/files/2003/05/04243189.jpg" },
+      { cat: "daily", date: "2020-10-19", title: "UNIQLO T-Shirt 與日常衛衣實穿指南", url: "https://keedan.com/track/2020/10/19/dailywear-uniqlo-t/", img: "https://keedan.com/track/files/2020/10/cover-uniqlo-tshirt-sweatshirt-hoodie.jpg" },
 
       // 人物＆城市「起點帶路」 (10)
       { cat: "guide", date: "2026-12-08", title: "BEAMS Milk Tea Service 原宿茶飲快閃空間", url: "https://keedan.com/track/2026/12/08/beams-milk-tea-service-harajuku-tea-stand/" },
@@ -660,6 +730,7 @@
     ];
 
     const catMap = Object.fromEntries(CATEGORIES.map(c => [c.id, c.label]));
+    const codeMap = Object.fromEntries(CATEGORIES.map(c => [c.id, c.code]));
     let activeCat = "all";
 
     const tabsEl = document.getElementById("categoryTabs");
@@ -691,12 +762,25 @@
       });
     }
 
+    function renderCoverFallback(item, hidden) {
+      const yearLabel = /^\d{4}/.test(item.date) ? item.date.slice(0, 4) : "IG";
+      return `
+        <div class="card-zine-cover" style="display:${hidden ? "none" : "flex"};">
+          <div class="zine-cover-top">
+            <span>${codeMap[item.cat]}</span>
+            <span>${item.date}</span>
+          </div>
+          <div class="zine-cover-year">${yearLabel}</div>
+        </div>
+      `;
+    }
+
     function renderGrid() {
       const q = searchEl.value.trim().toLowerCase();
       const sortMode = sortEl.value;
 
       let list = ITEMS.filter(item => {
-        const matchCat = activeCat === "all" || item.cat === cat.id;
+        const matchCat = activeCat === "all" || item.cat === activeCat;
         const matchQuery = !q ||
           item.title.toLowerCase().includes(q) ||
           item.url.toLowerCase().includes(q) ||
@@ -725,15 +809,25 @@
 
       gridEl.innerHTML = list.map(item => `
         <a class="card" href="${item.url}" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="card-top">
-              <span class="card-cat">${catMap[item.cat]}</span>
-              <span class="card-date">${item.date}</span>
-            </div>
-            <h2 class="card-title">${item.title}</h2>
-            <p class="card-slug">${item.url.replace(/^https?:\/\//, "").slice(0, 68)}${item.url.length > 76 ? "..." : ""}</p>
+          <div class="card-media">
+            ${item.img
+              ? `<img src="${item.img}" alt="${item.title}" loading="lazy"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                 ${renderCoverFallback(item, true)}`
+              : renderCoverFallback(item, false)
+            }
           </div>
-          <span class="card-link">${item.cat === "print" ? "前往 Instagram 查看 ↗" : "閱讀完整文章 ↗"}</span>
+          <div class="card-body">
+            <div>
+              <div class="card-top">
+                <span class="card-cat">${catMap[item.cat]}</span>
+                <span class="card-date">${item.date}</span>
+              </div>
+              <h2 class="card-title">${item.title}</h2>
+              <p class="card-slug">${item.url.replace(/^https?:\/\//, "").slice(0, 68)}${item.url.length > 76 ? "..." : ""}</p>
+            </div>
+            <span class="card-link">${item.cat === "print" ? "前往 Instagram 查看 ↗" : "閱讀完整文章 ↗"}</span>
+          </div>
         </a>
       `).join("");
     }
