@@ -1,503 +1,804 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-theme="dark">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sofía Shen｜KEEDAN 作品集</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+  <title>Sofía Shen｜日雜編輯作品集 · KEEDAN &amp; Print</title>
   <style>
-    :root, [data-theme="dark"] {
+    :root {
       --bg: #0e0e11;
-      --sticky-bg: rgba(14, 14, 17, 0.88);
-      --surface: #17171c;
-      --surface-muted: #202027;
-      --ink: #f4f4f5;
-      --ink-muted: #d4d4d8;
-      --ink-light: #a1a1aa;
-      --border: #27272f;
-      --border-hover: #3f3f4a;
+      --surface: #17171d;
+      --surface-hover: #1f1f28;
+      --border: #2a2a36;
+      --text: #f4f4f6;
+      --text-muted: #a1a1b3;
       --accent: #7c3aed;
-      --btn-primary-bg: #f4f4f5;
-      --btn-primary-ink: #0e0e11;
-      --hero-overlay: linear-gradient(180deg, rgba(14, 14, 17, 0.48) 0%, rgba(14, 14, 17, 0.82) 55%, #0e0e11 100%);
-      --cat-daily: #93c5fd; --cat-daily-bg: rgba(59, 130, 246, 0.14);
-      --cat-guide: #5eead4; --cat-guide-bg: rgba(20, 184, 166, 0.14);
-      --cat-brand: #fdba74; --cat-brand-bg: rgba(249, 115, 22, 0.14);
-      --cat-drama: #d8b4fe; --cat-drama-bg: rgba(168, 85, 247, 0.14);
-      --cat-print: #fda4af; --cat-print-bg: rgba(244, 63, 94, 0.14);
-      --fallback-bg: linear-gradient(135deg, #1d1d24 0%, #141419 100%);
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
-      --shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --accent-soft: rgba(124, 58, 237, 0.18);
+      --accent-border: rgba(124, 58, 237, 0.5);
+      --badge-text: #ddd6fe;
+      --paper: #f3efe6;
+      --paper-ink: #1b1b1f;
+      --tape: rgba(124, 58, 237, 0.42);
+      --shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
     }
 
-    [data-theme="light"] {
+    body.light {
       --bg: #faf8f5;
-      --sticky-bg: rgba(250, 248, 245, 0.92);
       --surface: #ffffff;
-      --surface-muted: #f2efe9;
-      --ink: #18181b;
-      --ink-muted: #3f3f46;
-      --ink-light: #71717a;
-      --border: #e4e0d8;
-      --border-hover: #c9c2b5;
+      --surface-hover: #f5f2ed;
+      --border: #e5dfd5;
+      --text: #18181b;
+      --text-muted: #52525b;
       --accent: #581c87;
-      --btn-primary-bg: #18181b;
-      --btn-primary-ink: #ffffff;
-      --hero-overlay: linear-gradient(180deg, rgba(250, 248, 245, 0.55) 0%, rgba(250, 248, 245, 0.88) 58%, #faf8f5 100%);
-      --cat-daily: #1e40af; --cat-daily-bg: #eff6ff;
-      --cat-guide: #0f766e; --cat-guide-bg: #f0fdfa;
-      --cat-brand: #9a3412; --cat-brand-bg: #fff7ed;
-      --cat-drama: #7e22ce; --cat-drama-bg: #faf5ff;
-      --cat-print: #be123c; --cat-print-bg: #fff1f2;
-      --fallback-bg: linear-gradient(135deg, #f3efe6 0%, #e7e1d4 100%);
-      --shadow: 0 4px 20px rgba(24, 24, 27, 0.05);
-      --shadow-hover: 0 12px 30px rgba(24, 24, 27, 0.1);
+      --accent-soft: rgba(88, 28, 135, 0.1);
+      --accent-border: rgba(88, 28, 135, 0.35);
+      --badge-text: #581c87;
+      --paper: #ffffff;
+      --paper-ink: #18181b;
+      --tape: rgba(88, 28, 135, 0.28);
+      --shadow: 0 14px 32px rgba(24, 24, 27, 0.12);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Hiragino Sans", "PingFang TC", "Segoe UI", sans-serif;
       background-color: var(--bg);
-      color: var(--ink);
+      color: var(--text);
       line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
-    /* 4-Photo Collage Banner */
-    header {
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Japanese Zine Collage Hero */
+    .zine-hero {
       position: relative;
       overflow: hidden;
       border-bottom: 1px solid var(--border);
-      padding: 48px 0 38px;
+      padding: 28px 0 42px;
+      background-image:
+        radial-gradient(rgba(124, 58, 237, 0.12) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 22px 22px;
+      background-position: 0 0, 11px 11px;
     }
-    .banner-collage {
-      position: absolute;
-      inset: 0;
+
+    body.light .zine-hero {
+      background-image:
+        radial-gradient(rgba(88, 28, 135, 0.1) 1px, transparent 1px),
+        radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    }
+
+    .zine-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .zine-issue {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .zine-issue strong {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .theme-toggle {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .collage-stage {
+      position: relative;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      z-index: 0;
+      grid-template-columns: 1.05fr 0.95fr 1.15fr 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 8px 28px;
     }
-    .banner-collage img {
+
+    .scrap-card {
+      position: relative;
+      background: var(--paper);
+      color: var(--paper-ink);
+      padding: 8px 8px 24px;
+      border-radius: 3px;
+      box-shadow: var(--shadow);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
+    }
+
+    .scrap-card::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      width: 66px;
+      height: 20px;
+      background: var(--tape);
+      transform: translateX(-50%) rotate(-3deg);
+      backdrop-filter: blur(2px);
+      z-index: 3;
+    }
+
+    .scrap-card:nth-child(1) {
+      transform: rotate(-2.8deg) translateY(8px);
+      z-index: 2;
+    }
+
+    .scrap-card:nth-child(2) {
+      transform: rotate(2.1deg) translateY(-10px);
+      z-index: 3;
+      margin-left: -14px;
+    }
+
+    .scrap-card:nth-child(3) {
+      transform: rotate(-1.4deg) translateY(10px);
+      z-index: 4;
+      margin-left: -14px;
+    }
+
+    .scrap-card:nth-child(4) {
+      transform: rotate(2.6deg) translateY(-6px);
+      z-index: 2;
+      margin-left: -14px;
+    }
+
+    .scrap-card:nth-child(2)::before {
+      transform: translateX(-50%) rotate(4deg);
+    }
+
+    .scrap-card:nth-child(3)::before {
+      width: 78px;
+      transform: translateX(-50%) rotate(-2deg);
+    }
+
+    .scrap-card:nth-child(4)::before {
+      transform: translateX(-50%) rotate(5deg);
+    }
+
+    .scrap-card:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.03);
+      z-index: 10;
+    }
+
+    .scrap-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #222;
+    }
+
+    .scrap-card:nth-child(3) .scrap-photo,
+    .scrap-card:nth-child(4) .scrap-photo {
+      aspect-ratio: 4 / 3;
+    }
+
+    .scrap-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: saturate(0.92) contrast(1.04);
-    }
-    .banner-overlay {
-      position: absolute;
-      inset: 0;
-      background: var(--hero-overlay);
-      z-index: 1;
-    }
-    header .container {
-      position: relative;
-      z-index: 2;
     }
 
-    .header-meta-row {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 12px; margin-bottom: 14px;
-    }
-    .eyebrow {
-      font-size: 12px; font-weight: 600; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--accent);
-    }
-    .theme-toggle {
-      border: 1px solid var(--border); background: var(--surface);
-      color: var(--ink); padding: 6px 14px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 500; cursor: pointer;
-      font-family: inherit; transition: border-color 0.2s;
-    }
-    .theme-toggle:hover { border-color: var(--accent); }
-    .hero-top {
-      display: flex; flex-wrap: wrap; justify-content: space-between;
-      align-items: flex-end; gap: 24px;
-    }
-    .hero-title {
-      font-family: 'Playfair Display', 'Noto Sans TC', serif;
-      font-size: clamp(34px, 5vw, 52px); font-weight: 600;
-      letter-spacing: -0.02em; line-height: 1.15;
-    }
-    .hero-role {
+    .scrap-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-top: 8px;
-      font-size: 15.5px;
+      padding: 0 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: #4b4b55;
+      text-transform: uppercase;
+    }
+
+    .zine-vertical-tag {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: var(--accent);
+      border-left: 2px solid var(--accent);
+      padding-left: 10px;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    /* Editorial Bio Block */
+    .hero-profile {
+      position: relative;
+      margin-top: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--badge-text);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .role-line {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .focus-line {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .bio {
+      max-width: 820px;
+      font-size: 15px;
+      color: var(--text);
+      margin-top: 12px;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
       font-weight: 600;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    /* Controls & Filters */
+    .controls {
+      padding: 26px 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .search-sort {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      max-width: 440px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .sort-select {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .count-bar {
+      padding: 16px 0 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+      padding: 12px 0 64px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-cat {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--badge-text);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .card-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card-slug {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      word-break: break-all;
+      margin-bottom: 16px;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
       color: var(--accent);
     }
-    .hero-subtitle {
-      margin-top: 8px; max-width: 700px; font-size: 14.5px; color: var(--ink-muted);
-    }
-    .hero-links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn-link {
-      display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px;
-      border-radius: 999px; font-size: 13px; font-weight: 500;
-      text-decoration: none; transition: all 0.2s ease;
-    }
-    .btn-primary { background: var(--btn-primary-bg); color: var(--btn-primary-ink); }
-    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
-    .btn-outline { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--ink); }
-    .stats-bar {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border);
-    }
-    .stat-pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
-      border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
-      font-size: 13px; color: var(--ink-muted);
-    }
-    .stat-pill strong { color: var(--ink); font-weight: 600; }
-    .controls-wrap {
-      position: sticky; top: 0; z-index: 20;
-      background: var(--sticky-bg); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border); padding: 15px 0;
-    }
-    .controls {
-      display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 14px;
-    }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab-btn {
-      border: 1px solid var(--border); background: var(--surface);
-      color: var(--ink-muted); padding: 8px 15px; border-radius: 999px;
-      font-size: 13.5px; font-weight: 500; cursor: pointer;
-      transition: all 0.18s ease; font-family: inherit;
-    }
-    .tab-btn:hover { border-color: var(--ink); color: var(--ink); }
-    .tab-btn.active {
-      background: var(--btn-primary-bg); color: var(--btn-primary-ink);
-      border-color: var(--btn-primary-bg);
-    }
-    .tab-count { opacity: 0.72; font-size: 12px; margin-left: 4px; }
-    .search-sort {
-      display: flex; align-items: center; gap: 10px;
-      flex: 1; max-width: 420px; justify-content: flex-end;
-    }
-    .search-input {
-      width: 100%; padding: 9px 14px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--surface);
-      font-size: 13.5px; font-family: inherit; color: var(--ink);
-      outline: none; transition: border-color 0.2s;
-    }
-    .search-input:focus { border-color: var(--accent); }
-    .sort-select {
-      padding: 9px 12px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface); font-size: 13px; font-family: inherit;
-      color: var(--ink); cursor: pointer; outline: none;
-    }
-    main { padding: 34px 0 64px; }
-    .result-meta { font-size: 13px; color: var(--ink-light); margin-bottom: 20px; }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;
-    }
-    .card {
-      display: flex; flex-direction: column; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; text-decoration: none; color: inherit;
-      box-shadow: var(--shadow);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-    .card:hover {
-      transform: translateY(-4px); box-shadow: var(--shadow-hover);
-      border-color: var(--border-hover);
-    }
-    .card-media {
-      position: relative; width: 100%; aspect-ratio: 16 / 10;
-      background: var(--surface-muted); overflow: hidden;
-    }
-    .card-media img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform 0.35s ease;
-    }
-    .card:hover .card-media img { transform: scale(1.03); }
-    .card-fallback {
-      width: 100%; height: 100%; display: flex; flex-direction: column;
-      justify-content: space-between; padding: 18px 20px;
-      background: var(--fallback-bg);
-    }
-    .fallback-label {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--ink-light);
-    }
-    .fallback-title {
-      font-family: 'Playfair Display', 'Noto Sans TC', serif;
-      font-size: 19px; font-weight: 600; color: var(--ink); line-height: 1.35;
-      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
-    .card-meta {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; margin-bottom: 10px;
-    }
-    .badge {
-      display: inline-block; padding: 3px 10px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 600;
-    }
-    .badge-daily { background: var(--cat-daily-bg); color: var(--cat-daily); }
-    .badge-guide { background: var(--cat-guide-bg); color: var(--cat-guide); }
-    .badge-brand { background: var(--cat-brand-bg); color: var(--cat-brand); }
-    .badge-drama { background: var(--cat-drama-bg); color: var(--cat-drama); }
-    .badge-print { background: var(--cat-print-bg); color: var(--cat-print); }
-    .card-date { font-size: 12px; color: var(--ink-light); font-variant-numeric: tabular-nums; }
-    .card-title { font-size: 16.5px; font-weight: 600; line-height: 1.45; color: var(--ink); margin-bottom: 8px; }
-    .card-summary { font-size: 13.5px; color: var(--ink-muted); line-height: 1.6; flex: 1; margin-bottom: 14px; }
-    .card-footer {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-top: 12px; border-top: 1px solid var(--border);
-      font-size: 12.5px; font-weight: 500; color: var(--accent);
-    }
+
     .empty-state {
-      text-align: center; padding: 64px 20px; background: var(--surface);
-      border: 1px dashed var(--border); border-radius: 14px; color: var(--ink-muted);
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
     }
+
     footer {
-      border-top: 1px solid var(--border); padding: 28px 0 40px;
-      font-size: 13px; color: var(--ink-light); text-align: center;
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
     }
-    footer a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-    @media (max-width: 680px) {
-      .banner-collage { grid-template-columns: repeat(2, 1fr); }
-      .search-sort { max-width: 100%; width: 100%; }
-      .grid { grid-template-columns: 1fr; }
+
+    @media (max-width: 900px) {
+      .collage-stage {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        padding: 12px 4px 24px;
+      }
+      .scrap-card:nth-child(n) {
+        margin-left: 0;
+      }
+      .scrap-card:nth-child(1) { transform: rotate(-2deg); }
+      .scrap-card:nth-child(2) { transform: rotate(2deg); }
+      .scrap-card:nth-child(3) { transform: rotate(1.5deg); }
+      .scrap-card:nth-child(4) { transform: rotate(-1.8deg); }
+      .scrap-card .scrap-photo {
+        aspect-ratio: 4 / 3 !important;
+      }
+      .zine-vertical-tag {
+        display: none;
+      }
+      .hero-profile {
+        padding: 22px 20px;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="banner-collage" aria-hidden="true">
-      <img src="IMG_6035.JPG" alt="" data-base="IMG_6035" />
-      <img src="IMG_5204.jpg" alt="" data-base="IMG_5204" />
-      <img src="IMG_5347.jpg" alt="" data-base="IMG_5347" />
-      <img src="IMG_3478.jpg" alt="" data-base="IMG_3478" />
-    </div>
-    <div class="banner-overlay" aria-hidden="true"></div>
-
+  <header class="zine-hero">
     <div class="container">
-      <div class="header-meta-row">
-        <div class="eyebrow">KEEDAN.COM · Editorial Portfolio</div>
-        <button type="button" id="themeToggle" class="theme-toggle">切換淺色極簡風 ☀️</button>
+      <div class="zine-topbar">
+        <span class="zine-issue">
+          <strong>ISSUE NO. 01</strong>
+          <span>//</span>
+          <span>TOKYO · TAIPEI · EDITORIAL SCRAPBOOK</span>
+        </span>
+        <button class="theme-toggle" id="themeToggle" type="button">☀️ 淺色模式</button>
       </div>
-      <div class="hero-top">
-        <div>
-          <h1 class="hero-title">Sofía Shen</h1>
-          <p class="hero-role">Feature Managing Editor · Coordinator</p>
-          <p class="hero-subtitle">
-            Responsible for street fashion, life style, celebrity, sports...<br />
-            日本が大好きです｜潮流、運動、日本、Life Style 等專題合作！
-          </p>
-          <p class="hero-subtitle" style="margin-top: 10px;">
-            嚴重資訊焦慮症，每天看各種網站資訊，喜歡時尚與潮流趨勢，擅長收集分析資訊，以及企劃溝通，兼具觀點、速度與內容深度，將品牌與產品故事轉化為對讀者有吸引力的風格內容。
-          </p>
-        </div>
-        <div class="hero-links">
-          <a class="btn-link btn-primary" href="https://keedan.com/track/author/sofiashen/" target="_blank" rel="noopener noreferrer">KEEDAN 作者主頁 ↗</a>
-          <a class="btn-link btn-outline" href="https://www.instagram.com/sofiashen/" target="_blank" rel="noopener noreferrer">Instagram @sofiashen ↗</a>
+
+      <div class="collage-stage">
+        <figure class="scrap-card">
+          <div class="scrap-photo">
+            <img src="IMG_3478.jpg" alt="Glass Dome Atrium" loading="eager"
+                 onerror="tryNextExt(this, 'IMG_3478', ['JPG','jpeg','JPEG'])" />
+          </div>
+          <figcaption class="scrap-caption"><span>NO.01</span><span>DOME ATRIUM</span></figcaption>
+        </figure>
+
+        <figure class="scrap-card">
+          <div class="scrap-photo">
+            <img src="IMG_5204.jpg" alt="Tokyo Tower" loading="eager"
+                 onerror="tryNextExt(this, 'IMG_5204', ['JPG','jpeg','JPEG'])" />
+          </div>
+          <figcaption class="scrap-caption"><span>NO.02</span><span>TOKYO TOWER</span></figcaption>
+        </figure>
+
+        <figure class="scrap-card">
+          <div class="scrap-photo">
+            <img src="IMG_5347.jpg" alt="Shibuya Crossing" loading="eager"
+                 onerror="tryNextExt(this, 'IMG_5347', ['JPG','jpeg','JPEG'])" />
+          </div>
+          <figcaption class="scrap-caption"><span>NO.03</span><span>SHIBUYA</span></figcaption>
+        </figure>
+
+        <figure class="scrap-card">
+          <div class="scrap-photo">
+            <img src="IMG_6035.JPG" alt="Flight View" loading="eager"
+                 onerror="tryNextExt(this, 'IMG_6035', ['jpg','jpeg','JPEG'])" />
+          </div>
+          <figcaption class="scrap-caption"><span>NO.04</span><span>IN FLIGHT</span></figcaption>
+        </figure>
+
+        <div class="zine-vertical-tag">特集・編集者ポートフォリオ</div>
+      </div>
+
+      <div class="hero-profile">
+        <span class="eyebrow">KEEDAN Editorial Portfolio · 2020–2026</span>
+        <h1>Sofía Shen</h1>
+        <p class="role-line">Feature Managing Editor、Coordinator</p>
+        <p class="focus-line">Responsible for street fashion, life style, celebrity, sports...</p>
+        <p class="focus-line">日本が大好きです・潮流、運動、日本、Life Style 等專題合作！</p>
+        <p class="bio">
+          嚴重資訊焦慮症，每天看各種網站資訊，喜歡時尚與潮流趨勢，擅長收集分析資訊，以及企劃溝通，兼具觀點、速度與內容深度，將品牌與產品故事轉化為對讀者有吸引力的風格內容。
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://keedan.com/track/author/sofiashen/" target="_blank" rel="noopener noreferrer">
+            KEEDAN 作者頁面 ↗
+          </a>
+          <a class="btn-secondary" href="https://www.instagram.com/sofiashen/" target="_blank" rel="noopener noreferrer">
+            Instagram @sofiashen ↗
+          </a>
         </div>
       </div>
-      <div class="stats-bar" id="statsBar"></div>
     </div>
   </header>
 
-  <div class="controls-wrap">
-    <div class="container controls">
+  <main class="container">
+    <section class="controls" aria-label="篩選與搜尋">
       <div class="tabs" id="categoryTabs"></div>
       <div class="search-sort">
-        <input type="search" id="searchInput" class="search-input" placeholder="搜尋關鍵字、品牌、劇名或城市..." />
-        <select id="sortSelect" class="sort-select" aria-label="排序方式">
-          <option value="desc">最新發佈優先</option>
-          <option value="asc">較早發佈優先</option>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="搜尋關鍵字、品牌、劇名或城市..." />
+        </div>
+        <select class="sort-select" id="sortSelect" aria-label="排序方式">
+          <option value="newest">最新發布優先</option>
+          <option value="oldest">最早發布優先</option>
         </select>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <main class="container">
-    <div class="result-meta" id="resultMeta"></div>
-    <div class="grid" id="articlesGrid"></div>
+    <div class="count-bar" id="countBar"></div>
+    <section class="grid" id="portfolioGrid"></section>
   </main>
 
   <footer>
     <div class="container">
-      資料整理自 <a href="https://keedan.com/track/author/sofiashen/" target="_blank" rel="noopener noreferrer">KEEDAN 起點｜Sofía Shen 作者頁</a> 與 <a href="https://www.instagram.com/sofiashen/" target="_blank" rel="noopener noreferrer">Instagram @sofiashen</a> · 點擊卡片將開啟原文頁面
+      Sofía Shen Editorial Works · KEEDAN 起點 &amp; Print Archive (@sofiashen)
     </div>
   </footer>
 
   <script>
-    // 自動嘗試不同大小寫與 jpeg/jpg 副檔名
-    document.querySelectorAll(".banner-collage img").forEach(img => {
-      const exts = ["jpg", "jpeg", "JPG", "JPEG"];
-      let idx = 0;
-      img.addEventListener("error", () => {
-        if (idx < exts.length) {
-          img.src = `${img.dataset.base}.${exts[idx++]}`;
-        } else {
-          img.style.display = "none";
-        }
-      });
-    });
+    function tryNextExt(img, base, exts) {
+      const idx = parseInt(img.dataset.extIdx || "0", 10);
+      if (idx < exts.length) {
+        img.dataset.extIdx = String(idx + 1);
+        img.src = base + "." + exts[idx];
+      } else {
+        img.style.display = "none";
+      }
+    }
 
     const CATEGORIES = [
       { id: "all", label: "全部作品" },
-      { id: "daily", label: "穿搭｜起點日著", badgeClass: "badge-daily" },
-      { id: "guide", label: "人物＆城市｜起點帶路", badgeClass: "badge-guide" },
-      { id: "brand", label: "品牌故事｜起點搜查線", badgeClass: "badge-brand" },
-      { id: "drama", label: "影視穿搭｜起點解劇", badgeClass: "badge-drama" },
-      { id: "print", label: "紙本作品｜請看作者 IG", badgeClass: "badge-print" }
+      { id: "daily", label: "穿搭「起點日著」" },
+      { id: "guide", label: "人物＆城市「起點帶路」" },
+      { id: "brand", label: "品牌故事「起點搜查線」" },
+      { id: "drama", label: "影視穿搭「起點解劇」" },
+      { id: "print", label: "紙本作品｜請看作者 IG" }
     ];
 
-    const ARTICLES = [
-      // 起點日著 (12)
-      { category: "daily", title: "起點日著/ 今天去吸一點樹 with Millet", date: "2026-11-24", url: "https://keedan.com/track/2026/11/24/millet-go-wild-styling-2026/", image: "https://keedan.com/track/files/2026/11/millet-10.jpg", summary: "穿上法國阿爾卑斯戶外品牌 Millet，在台北近郊步道實踐輕鬆的秋冬山林日常穿搭。" },
-      { category: "daily", title: "起點日著/ 不去山裡，也能穿得很戶外 with CHUMS", date: "2026-11-06", url: "https://keedan.com/track/2026/11/06/chums-styling-2026-fw/", image: "", summary: "以「同中求異」與輕鬆休閒為原則，示範 CHUMS 戶外單品融入城市日常的男女穿搭。" },
-      { category: "daily", title: "穿搭其實沒那麼難！KOL 沂蓁親搭男女各 3 套 KODAK APPAREL", date: "2026-10-15", url: "https://keedan.com/track/2026/10/15/kodak-apparel-yizhen-styling-guide-2026/", image: "https://keedan.com/track/files/2026/10/kodak-apparel-kodak-30.jpg", summary: "攜手 KOL 沂蓁於板橋大遠百門市，以低出錯率與高彩對比示範男女各三套日常穿搭。" },
-      { category: "daily", title: "跟著黃偉晉過一天：從咖啡、練唱到老物店，Barbour 穿進他的日常", date: "2026-10-08", url: "https://keedan.com/track/2026/10/08/wayne-huang-a-day-in-barbour-2026/", image: "https://keedan.com/track/files/2026/10/barbour-a-day-0834.jpg", summary: "貼身記錄藝人黃偉晉的一日行程，從咖啡廳、公園練唱到老物店，演繹英國百年品牌 Barbour。" },
-      { category: "daily", title: "起點日著｜GU SWEAT：THE NEW STANDARD", date: "2026-09-28", url: "https://keedan.com/track/2026/09/28/gu-sweat-ootd-2026-fw/", image: "https://keedan.com/track/files/2026/09/gu-sweat-21.jpg", summary: "以 GU 秋冬大學 T 系列為主軸，示範成套、休閒與微正式三種日常風格提案。" },
-      { category: "daily", title: "把 Kodak 穿上身，走進中山街頭！6 種 KODAK APPAREL 穿搭", date: "2026-08-31", url: "https://keedan.com/track/2026/08/31/kodak-apparel-zhongshan-street-style/", image: "https://keedan.com/track/files/2026/08/kodak-b-6-800x534.jpg", summary: "配合新光三越南西三館開幕，邀請 6 位風格 KOL 走進中山站巷弄演繹 Kodak Moment 街拍。" },
-      { category: "daily", title: "起點日著｜夏天怎麼穿才有型？NEW ERA 給出的街頭穿搭提案", date: "2026-06-30", url: "https://keedan.com/track/2026/06/30/new-era-cap-styling-5950-940-920/", image: "", summary: "以 59FIFTY、9FORTY 與 9TWENTY 帽型為核心，示範球衣與休閒街頭的夏日帽款搭配。" },
-      { category: "daily", title: "起點日著｜天氣太熱不想上山？在城市偷一座森林 feat. Go Wild", date: "2026-06-29", url: "https://keedan.com/track/2026/06/29/green-escape-plan-go-wild-chums-millet-cobmaster/", image: "", summary: "集結 CHUMS、MILLET 與 Cobmaster，在城市植栽咖啡廳與公園完成一場輕戶外微冒險。" },
-      { category: "daily", title: "起點日著｜Oakley 日常眼鏡的日常實戴", date: "2026-05-19", url: "https://keedan.com/track/2026/05/19/oakley-jacket-eyewaer-ootd-2026/", image: "https://keedan.com/track/files/2026/05/Oakley-eyewear-2-2.jpg", summary: "從咖啡廳到通勤日常，實戴 Oakley NEOTURE、PLANTARIS SQ 與 NEO JACKET 光學及太陽眼鏡。" },
-      { category: "daily", title: "起點日著/ 對應不同氣溫的換季穿搭 feat. RVCA", date: "2024-11-08", url: "https://keedan.com/track/2024/11/08/outfit-temperature-rvca/", image: "https://keedan.com/track/files/2024/11/rvca-11.jpg", summary: "呼應加州街頭品牌 RVCA「adds his touchs」精神，示範對應不同氣溫的換季個人風格穿搭。" },
-      { category: "daily", title: "起點日著/ PUMA TEAM 校園情侶穿搭範本", date: "2023-05-17", url: "https://keedan.com/track/2023/05/17/double-puma-team/", image: "https://keedan.com/track/files/2003/05/04243189.jpg", summary: "以美式學院運動風格為基調，搭配 PUMA TEAM 短版上衣、短風褲與 Mayze Stack 厚底鞋。" },
-      { category: "daily", title: "起點日著/ 多樣風格厚 T 學", date: "2020-10-19", url: "https://keedan.com/track/2020/10/19/dailywear-uniqlo-t/", image: "https://keedan.com/track/files/2020/10/cover-uniqlo-tshirt-sweatshirt-hoodie.jpg", summary: "探討厚磅 T 恤與衛衣的多樣混搭技巧，穿出日常質感與層次。" },
+    const ITEMS = [
+      // 穿搭「起點日著」 (12)
+      { cat: "daily", date: "2026-11-24", title: "Millet × Go Wild 2026 戶外機能穿搭企劃", url: "https://keedan.com/track/2026/11/24/millet-go-wild-styling-2026/" },
+      { cat: "daily", date: "2026-11-06", title: "CHUMS 2026 FW 露營與日常混搭造型", url: "https://keedan.com/track/2026/11/06/chums-styling-2026-fw/" },
+      { cat: "daily", date: "2026-10-15", title: "Kodak Apparel 2026 造型指南", url: "https://keedan.com/track/2026/10/15/kodak-apparel-yizhen-styling-guide-2026/" },
+      { cat: "daily", date: "2026-10-08", title: "A Day in Barbour 2026 經典油布夾克日常", url: "https://keedan.com/track/2026/10/08/wayne-huang-a-day-in-barbour-2026/" },
+      { cat: "daily", date: "2026-09-28", title: "GU Sweat 2026 FW 棉質單品一週穿搭", url: "https://keedan.com/track/2026/09/28/gu-sweat-ootd-2026-fw/" },
+      { cat: "daily", date: "2026-08-31", title: "Kodak Apparel 中山街頭風格實穿", url: "https://keedan.com/track/2026/08/31/kodak-apparel-zhongshan-street-style/" },
+      { cat: "daily", date: "2026-06-30", title: "New Era 帽款搭配指南：59FIFTY、9FORTY、9TWENTY", url: "https://keedan.com/track/2026/06/30/new-era-cap-styling-5950-940-920/" },
+      { cat: "daily", date: "2026-06-29", title: "Green Escape Plan：Go Wild、CHUMS、Millet、Cobmaster 戶外造型", url: "https://keedan.com/track/2026/06/29/green-escape-plan-go-wild-chums-millet-cobmaster/" },
+      { cat: "daily", date: "2026-05-19", title: "Oakley 外套與眼鏡 2026 機能街頭造型", url: "https://keedan.com/track/2026/05/19/oakley-jacket-eyewaer-ootd-2026/" },
+      { cat: "daily", date: "2024-11-08", title: "RVCA 溫度系街頭層次穿搭", url: "https://keedan.com/track/2024/11/08/outfit-temperature-rvca/" },
+      { cat: "daily", date: "2023-05-17", title: "PUMA 雙人運動街頭造型企劃", url: "https://keedan.com/track/2023/05/17/double-puma-team/" },
+      { cat: "daily", date: "2020-10-19", title: "UNIQLO T-Shirt 與日常衛衣實穿指南", url: "https://keedan.com/track/2020/10/19/dailywear-uniqlo-t/" },
 
-      // 起點帶路 (10)
-      { category: "guide", title: "原宿逛累了先喝杯奶茶/ BEAMS 的 MILK TEA SERVICE 開出第一間獨立店", date: "2026-12-08", url: "https://keedan.com/track/2026/12/08/beams-milk-tea-service-harajuku-tea-stand/", image: "https://keedan.com/track/files/2026/12/beams-3-%E6%8B%B7%E8%B2%9D.jpg", summary: "報導 BEAMS 旗下奶茶專門品牌 MILK TEA SERVICE 原宿首間獨立外帶店與限定菜單。" },
-      { category: "guide", title: "不知道中山怎麼逛？CHARLES & KEITH 這張散步地圖帶你走進咖啡館、書店與小店", date: "2026-08-06", url: "https://keedan.com/track/2026/08/06/%E4%B8%8D%E7%9F%A5%E9%81%93%E4%B8%AD%E5%B1%B1%E6%80%8E%E9%BA%BC%E9%80%9B%EF%BC%9Fcharles-keith-%E9%80%99%E5%BC%B5%E6%95%A3%E6%AD%A5%E5%9C%B0%E5%9C%96%E5%B8%B6%E4%BD%A0%E8%B5%B0%E9%80%B2%E5%92%96/", image: "https://keedan.com/track/files/2026/08/charles-keith-ck-9.jpg", summary: "從 CHARLES & KEITH 南西改裝門市出發，串連心中山線形公園、書店與咖啡館的手繪散步路線。" },
-      { category: "guide", title: "中山專輯店 5 間｜中山站 K-POP 小卡、手燈、韓團周邊哪裡買", date: "2026-05-12", url: "https://keedan.com/track/2026/05/12/zhongshan-kpop-store-guide/", image: "", summary: "整理捷運中山站與赤峰街周邊 5 間必逛 K-POP 專輯與應援周邊名店。" },
-      { category: "guide", title: "高雄咖啡廳、手搖飲推薦｜苓雅、新興、鹽埕 8 家老店與巷弄咖啡", date: "2026-04-02", url: "https://keedan.com/track/2026/04/02/kaohsiung-cafe-drinks-food-guide/", image: "https://keedan.com/track/files/2026/04/0492de6f-e7e5-4be9-a2aa-babf51474794.jpg", summary: "高雄吃喝散步地圖，精選苓雅、新興與鹽埕 8 家老店冰果室、手搖飲與巷弄咖啡館。" },
-      { category: "guide", title: "起點帶路｜跟著木村拓哉散步東京谷根千，暑假必逛 5 間在地名店", date: "2025-07-13", url: "https://keedan.com/track/2025/07/13/kimura-walk-tokyo-yanesen-guide/", image: "https://keedan.com/track/files/2025/07/kimura-II.jpg", summary: "追隨木村拓哉節目足跡，走訪東京谷根千 5 間充滿下町人情味的特色小店與麵包店。" },
-      { category: "guide", title: "起點帶路｜4 間早餐私房名單，鰹魚與味噌湯，還有銀行改建的麵包店", date: "2025-05-02", url: "https://keedan.com/track/2025/05/02/tokyo-solo-breakfast-editor-picks/", image: "https://keedan.com/track/files/2025/05/tokyo-20-43.jpg", summary: "編輯東京獨旅私房和式朝食清單，從現刨鰹魚食堂到日本橋銀行改建烘焙坊。" },
-      { category: "guide", title: "起點帶路/ 東京行如何避開人潮，學藝大學站、阿佐ヶ谷的當地人散步路線", date: "2025-01-22", url: "https://keedan.com/track/2025/01/22/%E8%B5%B7%E9%BB%9E%E5%B8%B6%E8%B7%AF-2025-%E6%9D%B1%E4%BA%AC%E8%A1%8C%E5%A6%82%E4%BD%95%E9%81%BF%E9%96%8B%E4%BA%BA%E6%BD%AE%EF%BC%8C%E5%AD%B8%E8%97%9D%E5%A4%A7%E5%AD%B8%E7%AB%99%E3%80%81%E9%98%BF/", image: "https://keedan.com/track/files/2025/01/%E5%AD%B8%E8%97%9D%E5%A4%A7%E5%AD%B8%E8%BB%8A%E7%AB%99.jpg", summary: "避開觀光人潮，深入東京學藝大學站與阿佐谷商店街、藝廊與古著選物店。" },
-      { category: "guide", title: "起點帶路/ 高中生帶逛台北育達校園與週邊好吃小店 feat. Champion", date: "2023-04-28", url: "https://keedan.com/track/2023/04/28/yuda-champion/", image: "https://keedan.com/track/files/2023/04/championa.jpg", summary: "跟著台北育達高中表演藝術科學生腳步，穿 Champion 休閒板鞋實錄校園生活與周邊美食。" },
-      { category: "guide", title: "起點帶路/ 編輯東京獨旅私房推薦～ ESSENTIALS & 飲食篇", date: "2023-04-02", url: "https://keedan.com/track/2023/04/02/tokyo-editor-eat/", image: "https://keedan.com/track/files/2023/04/tokyo-53.jpg", summary: "疫後重返東京的獨旅紀錄，分享隨身裝備選品與涉谷、表參道咖啡飲食路線。" },
-      { category: "guide", title: "2021 年起點帶路回顧/ 台北這些景點好好玩", date: "2022-01-01", url: "https://keedan.com/track/2022/01/01/2021-taipei/", image: "https://keedan.com/track/files/2022/01/%E8%87%BA%E5%8C%97-768x512.jpg", summary: "精選台北與基隆 10 個風格據點、選物店、咖啡館與餐廳的年度帶路回顧。" },
+      // 人物＆城市「起點帶路」 (10)
+      { cat: "guide", date: "2026-12-08", title: "BEAMS Milk Tea Service 原宿茶飲快閃空間", url: "https://keedan.com/track/2026/12/08/beams-milk-tea-service-harajuku-tea-stand/" },
+      { cat: "guide", date: "2026-08-06", title: "不知道中山怎麼逛？CHARLES & KEITH 散步地圖帶你走進咖啡與選物", url: "https://keedan.com/track/2026/08/06/%E4%B8%8D%E7%9F%A5%E9%81%93%E4%B8%AD%E5%B1%B1%E6%80%8E%E9%BA%BC%E9%80%9B%EF%BC%9Fcharles-keith-%E9%80%99%E5%BC%B5%E6%95%A3%E6%AD%A5%E5%9C%B0%E5%9C%96%E5%B8%B6%E4%BD%A0%E8%B5%B0%E9%80%B2%E5%92%96/" },
+      { cat: "guide", date: "2026-05-12", title: "中山區 K-POP 唱片與選物店散步指南", url: "https://keedan.com/track/2026/05/12/zhongshan-kpop-store-guide/" },
+      { cat: "guide", date: "2026-04-02", title: "高雄咖啡廳、飲品與在地美食帶路", url: "https://keedan.com/track/2026/04/02/kaohsiung-cafe-drinks-food-guide/" },
+      { cat: "guide", date: "2025-07-13", title: "跟著木村拓哉散步：東京谷根千街區指南", url: "https://keedan.com/track/2025/07/13/kimura-walk-tokyo-yanesen-guide/" },
+      { cat: "guide", date: "2025-05-02", title: "東京一人早餐：編輯嚴選必訪名單", url: "https://keedan.com/track/2025/05/02/tokyo-solo-breakfast-editor-picks/" },
+      { cat: "guide", date: "2025-01-22", title: "起點帶路｜2025 東京行如何避開人潮：學藝大學站、阿佐谷散步", url: "https://keedan.com/track/2025/01/22/%E8%B5%B7%E9%BB%9E%E5%B8%B6%E8%B7%AF-2025-%E6%9D%B1%E4%BA%AC%E8%A1%8C%E5%A6%82%E4%BD%95%E9%81%BF%E9%96%8B%E4%BA%BA%E6%BD%AE%EF%BC%8C%E5%AD%B8%E8%97%9D%E5%A4%A7%E5%AD%B8%E7%AB%99%E3%80%81%E9%98%BF/" },
+      { cat: "guide", date: "2023-04-28", title: "起點帶路｜東京街區與特色店家探索", url: "https://keedan.com/track/2023/04/28/yuda-champion/" },
+      { cat: "guide", date: "2023-04-02", title: "東京編輯私房美食清單", url: "https://keedan.com/track/2023/04/02/tokyo-editor-eat/" },
+      { cat: "guide", date: "2022-01-01", title: "台北城市生活與風格據點回顧", url: "https://keedan.com/track/2022/01/01/2021-taipei/" },
 
-      // 起點搜查線 (12)
-      { category: "brand", title: "起點搜查線｜為什麼要走出去？Merrell 創立 45 年，始終相信戶外就在家門外", date: "2026-07-27", url: "https://keedan.com/track/2026/07/27/merrell-45th-anniversary-brand-story-2026/", image: "https://keedan.com/track/files/2026/07/merrell-45th-2-1.jpg", summary: "追溯 Merrell 創辦人 Randy Merrell 從手工牛仔靴起家的製鞋工藝與 45 週年戶外精神。" },
-      { category: "brand", title: "起點搜查線｜90 年後，Ray-Ban AVIATOR 仍然定義什麼叫 cool", date: "2026-06-30", url: "https://keedan.com/track/2026/06/30/ray-ban-aviator-puffer-jennie/", image: "https://keedan.com/track/files/2026/06/ray-ban-aviator-eyewear-5-17.jpg", summary: "從 1937 年美國陸軍航空兵飛行員眼鏡出發，解析 Ray-Ban 經典 Aviator 歷久彌新的潮流魅力。" },
-      { category: "brand", title: "起點搜查線｜A-POC 不只是一塊布，三宅一生現在連燈具與家具都開始做褶皺", date: "2026-05-06", url: "https://keedan.com/track/2026/05/06/apoc-issey-miyake-pleats-lighting-furniture/", image: "https://keedan.com/track/files/2026/05/iseey-miyake-apoc-25-40.jpg", summary: "從「一塊布」服裝哲學延伸至米蘭設計週，探索 A-POC ABLE ISSEY MIYAKE 與 atelier oï 合作的褶皺燈具。" },
-      { category: "brand", title: "起點搜查線｜Traditional Weatherwear：英式日常服與 UNIONWEAR 工裝", date: "2026-03-19", url: "https://keedan.com/track/2026/03/19/traditional-weatherwear-unionwear-workwear/", image: "https://keedan.com/track/files/2026/03/traditional-weatherwear-1-3.jpg", summary: "爬梳蘇格蘭百年防水大衣品牌 Mackintosh 歷史，看 Traditional Weatherwear 如何將基本款精緻化。" },
-      { category: "brand", title: "起點搜查線｜從 Pinewood 到北極狐，北歐戶外品牌如何把 friluftsliv 穿進日常", date: "2026-02-20", url: "https://keedan.com/track/2026/02/20/nordic-outdoor-brands-friluftsliv-style-guide/", image: "https://keedan.com/track/files/2026/02/north-768x560.jpg", summary: "深度介紹 Pinewood、Klättermusen 攀山鼠與 Fjällräven 北極狐等北歐靜奢戶外品牌。" },
-      { category: "brand", title: "起點搜查線/ 細數 Dickies 六件經典褲款 feat. 楊艾倫的風格穿搭", date: "2025-04-02", url: "https://keedan.com/track/2025/04/02/dickies-pants-allenyang-2025-style/", image: "https://keedan.com/track/files/2025/03/Dickies-workwear-1-1.jpg", summary: "盤點美國百年工裝品牌 Dickies 六件經典工作褲型，並邀請楊艾倫演繹跨世代風格。" },
-      { category: "brand", title: "起點搜查線/ 看臉不如先看手—— SWATCH ESSENTIALS，讓你的手腕說話", date: "2025-02-20", url: "https://keedan.com/track/2025/02/20/swatch-essentials-ootd/", image: "https://keedan.com/track/files/2025/02/essentials-5.jpg", summary: "聚焦 SWATCH ESSENTIALS 系列腕錶設計，解析色彩與細節如何成為日常造型的關鍵亮點。" },
-      { category: "brand", title: "起點搜查線/ 從三個面向瞭解 130 週年的 Barbour", date: "2024-11-07", url: "https://keedan.com/track/2024/11/07/130-barbour-janis-collection/", image: "https://keedan.com/track/files/2024/11/MWX2363SG91_05detailg-1000x1000.jpg", summary: "透過收藏家 Janis Tomesc 的 75 件珍藏與 TO KI TO 聯名，從三個面向認識百年油布外套品牌 Barbour。" },
-      { category: "brand", title: "起點搜查線/ 五件事讓你掌握 250 週年的 BIRKENSTOCK 勃肯鞋", date: "2024-08-23", url: "https://keedan.com/track/2024/08/23/250-anniversary-birkenstock/", image: "https://keedan.com/track/files/2024/08/birks-2-768x512.jpg", summary: "從足部健康初衷到台北 250 週年特展，五個關鍵字讀懂 BIRKENSTOCK 的跨世代魅力。" },
-      { category: "brand", title: "起點搜查線/ Teva 涼鞋時髦與機能 40 年來都很頂", date: "2024-05-07", url: "https://keedan.com/track/2024/05/07/teva-40th-sandal/", image: "https://keedan.com/track/files/2024/05/teva-40th-VI.jpg", summary: "追溯 1984 年科羅拉多河導覽船夫 Mark Thatcher 發明第一雙運動涼鞋的 40 年進化史。" },
-      { category: "brand", title: "起點搜查線/ 看完此篇就瞭解 75 歲的 PUMA 傳奇", date: "2023-10-03", url: "https://keedan.com/track/2023/10/03/puma-75/", image: "https://keedan.com/track/files/2023/10/1-2.jpg", summary: "從足球鞋 King、墨西哥奧運 Suede 到 T7 套裝，回顧 PUMA 75 年的運動時尚傳奇。" },
-      { category: "brand", title: "起點搜查線/ EDWIN EDGE 系列一件各個世代都能穿的合身牛仔褲", date: "2023-05-29", url: "https://keedan.com/track/2023/05/29/edwin-edge/", image: "https://keedan.com/track/files/2023/05/edwin-25.jpg", summary: "深入探索日本丹寧品牌 EDWIN EDGE 系列的版型設計與跨世代實穿魅力。" },
+      // 品牌故事「起點搜查線」 (12)
+      { cat: "brand", date: "2026-07-27", title: "MERRELL 45 週年品牌故事與戶外演進", url: "https://keedan.com/track/2026/07/27/merrell-45th-anniversary-brand-story-2026/" },
+      { cat: "brand", date: "2026-06-30", title: "Ray-Ban Aviator Puffer 與 Jennie 聯名解析", url: "https://keedan.com/track/2026/06/30/ray-ban-aviator-puffer-jennie/" },
+      { cat: "brand", date: "2026-05-06", title: "A-POC ABLE ISSEY MIYAKE 縐褶工藝與燈具家具跨界", url: "https://keedan.com/track/2026/05/06/apoc-issey-miyake-pleats-lighting-furniture/" },
+      { cat: "brand", date: "2026-03-19", title: "Traditional Weatherwear UNIONWEAR 工裝支線故事", url: "https://keedan.com/track/2026/03/19/traditional-weatherwear-unionwear-workwear/" },
+      { cat: "brand", date: "2026-02-20", title: "北歐戶外品牌與 Friluftsliv 生活風格指南", url: "https://keedan.com/track/2026/02/20/nordic-outdoor-brands-friluftsliv-style-guide/" },
+      { cat: "brand", date: "2025-04-02", title: "Dickies 工裝褲與 2025 街頭造型演繹", url: "https://keedan.com/track/2025/04/02/dickies-pants-allenyang-2025-style/" },
+      { cat: "brand", date: "2025-02-20", title: "Swatch Essentials 經典腕錶日常穿搭", url: "https://keedan.com/track/2025/02/20/swatch-essentials-ootd/" },
+      { cat: "brand", date: "2024-11-07", title: "Barbour 130 週年與 Janis 聯名系列解析", url: "https://keedan.com/track/2024/11/07/130-barbour-janis-collection/" },
+      { cat: "brand", date: "2024-08-23", title: "BIRKENSTOCK 250 週年製鞋工藝與歷史", url: "https://keedan.com/track/2024/08/23/250-anniversary-birkenstock/" },
+      { cat: "brand", date: "2024-05-07", title: "Teva 40 週年運動涼鞋經典起源", url: "https://keedan.com/track/2024/05/07/teva-40th-sandal/" },
+      { cat: "brand", date: "2023-10-03", title: "PUMA 75 週年品牌里程碑回顧", url: "https://keedan.com/track/2023/10/03/puma-75/" },
+      { cat: "brand", date: "2023-05-29", title: "EDWIN 丹寧工藝與 EDGE 系列深度解析", url: "https://keedan.com/track/2023/05/29/edwin-edge/" },
 
-      // 起點解劇 (16)
-      { category: "drama", title: "起點解劇/《LOST10》第一集穿搭盤點！小栗旬、橫濱流星新劇藏了哪些品牌？", date: "2026-10-19", url: "https://keedan.com/track/2026/10/19/lost10-japanese-drama-outfits-barbour-llbean-2026/", image: "https://keedan.com/track/files/2026/10/202610172218336644.jpg", summary: "解析日劇《LOST10》首集中的 Barbour、L.L. Bean、Montbell 與 gym master 等戶外與經典單品。" },
-      { category: "drama", title: "起點解劇｜《十字路口》今田美櫻穿什麼？mont-bell、GU、On 等一次整理", date: "2026-07-19", url: "https://keedan.com/track/2026/07/19/imada-mio-crossroad-style-2026/", image: "https://keedan.com/track/files/2026/07/SaveClip.App_746284130_18130030135589491_2931330929380574626_n.jpg", summary: "整理日劇《十字路口～急診救命的約定～》中今田美櫻兼具機能與親民感的急診醫師穿搭。" },
-      { category: "drama", title: "起點解劇｜木村拓哉 UNIQLO 一週穿搭！同款單品與搭配技巧一次整理", date: "2026-06-28", url: "https://keedan.com/track/2026/06/28/kimura-takuya-uniqlo-outfit/", image: "", summary: "逐日拆解木村拓哉的 UNIQLO 一週造型，整理單品型號與捲袖、領巾等細節搭配心法。" },
-      { category: "drama", title: "起點解劇｜IU《21世紀大君夫人》珍珠拖鞋爆紅，原來是這雙 Crocs", date: "2026-04-18", url: "https://keedan.com/track/2026/04/18/iu-21st-century-grand-prince-wife-crocs-slippers-2026/", image: "https://keedan.com/track/files/2026/04/FEATURE-IMAGE-DESIGN-1725x1000-4.jpg", summary: "揭曉 IU 在韓劇《21世紀大君夫人》中引發熱議的珍珠水晶拖鞋，來自 Simone Rocha × Crocs 聯名。" },
-      { category: "drama", title: "起點解劇｜不只看劇，《21世紀大君夫人》IU 的穿搭與香水找到了", date: "2026-04-12", url: "https://keedan.com/track/2026/04/12/21-century-lady-iu-style-perfume/", image: "", summary: "盤點《21世紀大君夫人》中財閥千金 IU 的精品造型清單與劇中使用的同款香氛。" },
-      { category: "drama", title: "起點解劇｜《莎拉的真偽人生》燒腦登頂 Netflix，申惠善多重身分背後的精品衣櫥解析", date: "2026-02-19", url: "https://keedan.com/track/2026/02/19/sarah-real-fake-life-netflix-fashion-shin-hye-sun-style/", image: "https://keedan.com/track/files/2026/02/sarah-netflix.jpg", summary: "剖析 Netflix 熱播韓劇《莎拉的真偽人生》申惠善飾演精品高層的多重精品造型與腕錶。" },
-      { category: "drama", title: "起點解劇｜《榮耀：她們的法庭》三位女性律師的事業型穿搭解析", date: "2026-02-08", url: "https://keedan.com/track/2026/02/08/the-glory-her-courtroom-womens-lawyer-styling/", image: "https://keedan.com/track/files/2026/02/IMG_9261-2.jpg", summary: "解析李奈映、鄭恩彩、李清娥在韓劇《榮耀：她們的法庭》中各具氣場的律師職場穿搭。" },
-      { category: "drama", title: "起點解劇｜《愛情怎麼翻譯？》高允貞穿搭解析｜劇中女明星與私下造型一次看", date: "2026-01-18", url: "https://keedan.com/track/2026/01/18/love-translation-korean-drama-fashion/", image: "", summary: "整理 Netflix《愛情怎麼翻譯？》高允貞飾演女明星的戲裡戲外私服與精品包款清單。" },
-      { category: "drama", title: "起點解劇｜韓劇《夢想成為律師的律師們》鄭彩娟穿搭解析！上班族必學的韓系職場時尚", date: "2025-08-12", url: "https://keedan.com/track/2025/08/12/kdrama-dream-lawyers-jung-chaeyeon-outfits/", image: "https://keedan.com/track/files/2025/08/SaveClip.App_531517686_1791891094868279_4493391574736196547_n.jpg", summary: "拆解鄭彩娟在劇中的菜鳥律師正裝造型，從軟質襯衫到西裝剪裁打造韓系職場穿搭範本。" },
-      { category: "drama", title: "起點解劇/ ⟪來自地獄的法官⟫ 朴信惠的甜美小香風穿搭品牌找到了", date: "2024-09-28", url: "https://keedan.com/track/2024/09/28/ssiz-the-judge-disney/", image: "", summary: "整理朴信惠在《來自地獄的法官》劇中亮眼又甜美的反差感小香風穿搭品牌。" },
-      { category: "drama", title: "起點解劇/ 日劇⟪山岳醫生⟫ 完全是戶外品牌大集合我們找到了", date: "2024-07-18", url: "https://keedan.com/track/2024/07/18/mountain-doctor-brand/", image: "https://keedan.com/track/files/2024/07/20240709-00010000-locationj-000-2-view.jpg", summary: "盤點杉野遙亮、岡崎紗繪在日劇《山岳醫生》中著用的 Salomon、La Sportiva、Marmot 與 Gregory 登山裝備。" },
-      { category: "drama", title: "起點解劇/ 本季日劇穿著最值得參考的女主角 - 下剋上球兒 黑木華、我家律師很麻煩 平手友梨奈", date: "2023-10-22", url: "https://keedan.com/track/2023/10/22/drama-japan-ootd/", image: "https://keedan.com/track/files/2023/10/F8UJcdLbcAAMrlp.jpeg", summary: "精選日劇《下剋上球兒》與《我家律師很麻煩》兩位女主角的日常實穿造型參考。" },
-      { category: "drama", title: "起點解劇/ 盤點日劇⟪巧克力醫生⟫ 出現過的巧克力甜點控快收藏", date: "2023-05-28", url: "https://keedan.com/track/2023/05/28/drama-japan-chocolate/", image: "", summary: "彙整日劇《巧克力醫生》劇中登場的各式話題巧克力甜點品牌。" },
-      { category: "drama", title: "起點解劇/ 過年最好宅在家跟《KEEDAN》一起追日劇", date: "2022-01-28", url: "https://keedan.com/track/2022/01/28/drama-new-year/", image: "https://keedan.com/track/files/2022/01/%E6%9C%AA%E5%91%BD%E5%90%8D-1-3.jpg", summary: "編輯私藏農曆年假必追日劇片單推薦。" },
-      { category: "drama", title: "起點解劇/ 《只是在結婚申請書上蓋了章》用了哪些家具家電我們神到了", date: "2021-11-07", url: "https://keedan.com/track/2021/11/07/kekon-inte/", image: "https://keedan.com/track/files/2021/11/%E6%97%A5%E5%8A%87.jpg", summary: "解析坂口健太郎與清野菜名主演日劇中的居家空間、設計家具與家電品牌。" },
-      { category: "drama", title: "起點解劇/ 沒事別出門跟《KEEDAN》一起宅在家追劇", date: "2021-05-22", url: "https://keedan.com/track/2021/05/22/keedan-drama-2021/", image: "https://keedan.com/track/files/2021/05/%E6%9C%AA%E5%91%BD%E5%90%8D-2-2.jpg", summary: "盤點《盛裝戀愛是有理由的》、《鴉色刑事組》與《龍櫻 2》等話題日劇造型與亮點。" },
+      // 影視穿搭「起點解劇」 (16)
+      { cat: "drama", date: "2026-10-19", title: "日劇《Lost 10》Barbour、L.L.Bean 戶外服裝解析", url: "https://keedan.com/track/2026/10/19/lost10-japanese-drama-outfits-barbour-llbean-2026/" },
+      { cat: "drama", date: "2026-07-19", title: "今田美櫻 2026 話題作品造型風格解析", url: "https://keedan.com/track/2026/07/19/imada-mio-crossroad-style-2026/" },
+      { cat: "drama", date: "2026-06-28", title: "木村拓哉 UNIQLO 劇中與廣告單品拆解", url: "https://keedan.com/track/2026/06/28/kimura-takuya-uniqlo-outfit/" },
+      { cat: "drama", date: "2026-04-18", title: "IU《21世紀大君夫人》劇中 Crocs 拖鞋與私服單品", url: "https://keedan.com/track/2026/04/18/iu-21st-century-grand-prince-wife-crocs-slippers-2026/" },
+      { cat: "drama", date: "2026-04-12", title: "IU《21世紀大君夫人》造型與香氛選品", url: "https://keedan.com/track/2026/04/12/21-century-lady-iu-style-perfume/" },
+      { cat: "drama", date: "2026-02-19", title: "Netflix 影集申惠善角色時尚造型解析", url: "https://keedan.com/track/2026/02/19/sarah-real-fake-life-netflix-fashion-shin-hye-sun-style/" },
+      { cat: "drama", date: "2026-02-08", title: "韓劇法庭女律師正裝與職場穿搭解析", url: "https://keedan.com/track/2026/02/08/the-glory-her-courtroom-womens-lawyer-styling/" },
+      { cat: "drama", date: "2026-01-18", title: "韓劇《愛情怎麼翻譯》男女主角造型穿搭", url: "https://keedan.com/track/2026/01/18/love-translation-korean-drama-fashion/" },
+      { cat: "drama", date: "2025-08-12", title: "鄭彩娟韓劇律師造型與通勤單品盤點", url: "https://keedan.com/track/2025/08/12/kdrama-dream-lawyers-jung-chaeyeon-outfits/" },
+      { cat: "drama", date: "2024-09-28", title: "Disney+《來自地獄的法官》朴信惠穿搭解析", url: "https://keedan.com/track/2024/09/28/ssiz-the-judge-disney/" },
+      { cat: "drama", date: "2024-07-18", title: "日劇《Mountain Doctor》戶外裝備與品牌介紹", url: "https://keedan.com/track/2024/07/18/mountain-doctor-brand/" },
+      { cat: "drama", date: "2023-10-22", title: "秋季日劇主角日常穿搭單品整理", url: "https://keedan.com/track/2023/10/22/drama-japan-ootd/" },
+      { cat: "drama", date: "2023-05-28", title: "日劇《巧克力醫生》造型與單品解析", url: "https://keedan.com/track/2023/05/28/drama-japan-chocolate/" },
+      { cat: "drama", date: "2022-01-28", title: "新春日劇穿搭焦點特輯", url: "https://keedan.com/track/2022/01/28/drama-new-year/" },
+      { cat: "drama", date: "2021-11-07", title: "日劇《只是在結婚申請書上蓋個章而已》造型解析", url: "https://keedan.com/track/2021/11/07/kekon-inte/" },
+      { cat: "drama", date: "2021-05-22", title: "2021 春季話題日劇穿搭全整理", url: "https://keedan.com/track/2021/05/22/keedan-drama-2021/" },
 
       // 紙本作品｜請看作者 IG (7)
-      { category: "print", title: "紙本作品企劃總覽｜完整收錄請看作者 Instagram (@sofiashen)", date: "Print", url: "https://www.instagram.com/sofiashen/", image: "", summary: "歷年紙本雜誌與實體刊物專題收錄，點擊直接前往 Sofía Shen 的 Instagram 主頁瀏覽。" },
-      { category: "print", title: "紙本作品收錄 #01｜Instagram 精選貼文", date: "Print", url: "https://www.instagram.com/p/DboxHB0k61g/?img_index=1", image: "", summary: "紙本企劃與刊物實拍紀錄，點擊前往 Instagram 查看完整圖文。" },
-      { category: "print", title: "紙本作品收錄 #02｜Instagram 精選貼文", date: "Print", url: "https://www.instagram.com/p/DdET50ATpvi/", image: "", summary: "紙本企劃與刊物實拍紀錄，點擊前往 Instagram 查看完整圖文。" },
-      { category: "print", title: "紙本作品收錄 #03｜Instagram 精選貼文", date: "Print", url: "https://www.instagram.com/p/De_wT_1TYfi/", image: "", summary: "紙本企劃與刊物實拍紀錄，點擊前往 Instagram 查看完整圖文。" },
-      { category: "print", title: "紙本作品收錄 #04｜Instagram 精選貼文", date: "Print", url: "https://www.instagram.com/p/DgycrmlTJD8/", image: "", summary: "紙本企劃與刊物實拍紀錄，點擊前往 Instagram 查看完整圖文。" },
-      { category: "print", title: "紙本作品收錄 #05｜Instagram 精選貼文", date: "Print", url: "https://www.instagram.com/p/DgycxXKTjCK/", image: "", summary: "紙本企劃與刊物實拍紀錄，點擊前往 Instagram 查看完整圖文。" },
-      { category: "print", title: "紙本作品收錄 #06｜Instagram 精選貼文", date: "Print", url: "https://www.instagram.com/p/Dgyc5ZjT3t_/", image: "", summary: "紙本企劃與刊物實拍紀錄，點擊前往 Instagram 查看完整圖文。" }
+      { cat: "print", date: "IG Archive", title: "Sofía Shen Instagram 主頁（紙本作品總覽 @sofiashen）", url: "https://www.instagram.com/sofiashen/" },
+      { cat: "print", date: "IG Print 01", title: "紙本作品精選貼文 01（請見作者 IG）", url: "https://www.instagram.com/p/DboxHB0k61g/?img_index=1" },
+      { cat: "print", date: "IG Print 02", title: "紙本作品精選貼文 02（請見作者 IG）", url: "https://www.instagram.com/p/DdET50ATpvi/" },
+      { cat: "print", date: "IG Print 03", title: "紙本作品精選貼文 03（請見作者 IG）", url: "https://www.instagram.com/p/De_wT_1TYfi/" },
+      { cat: "print", date: "IG Print 04", title: "紙本作品精選貼文 04（請見作者 IG）", url: "https://www.instagram.com/p/DgycrmlTJD8/" },
+      { cat: "print", date: "IG Print 05", title: "紙本作品精選貼文 05（請見作者 IG）", url: "https://www.instagram.com/p/DgycxXKTjCK/" },
+      { cat: "print", date: "IG Print 06", title: "紙本作品精選貼文 06（請見作者 IG）", url: "https://www.instagram.com/p/Dgyc5ZjT3t_/" }
     ];
 
-    let activeCategory = "all";
-    let searchQuery = "";
-    let sortOrder = "desc";
-    const catMap = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+    const catMap = Object.fromEntries(CATEGORIES.map(c => [c.id, c.label]));
+    let activeCat = "all";
 
-    const rootEl = document.documentElement;
-    const themeBtn = document.getElementById("themeToggle");
-    function setTheme(theme) {
-      rootEl.setAttribute("data-theme", theme);
-      themeBtn.textContent = theme === "dark" ? "切換淺色極簡風 ☀️" : "切換深色時尚風 🌙";
-      localStorage.setItem("sofia_portfolio_theme", theme);
-    }
-    setTheme(localStorage.getItem("sofia_portfolio_theme") || "dark");
-    themeBtn.addEventListener("click", () => {
-      setTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    const tabsEl = document.getElementById("categoryTabs");
+    const gridEl = document.getElementById("portfolioGrid");
+    const countEl = document.getElementById("countBar");
+    const searchEl = document.getElementById("searchInput");
+    const sortEl = document.getElementById("sortSelect");
+    const themeToggleEl = document.getElementById("themeToggle");
+
+    themeToggleEl.addEventListener("click", () => {
+      const isLight = document.body.classList.toggle("light");
+      themeToggleEl.textContent = isLight ? "🌙 深色模式" : "☀️ 淺色模式";
     });
 
-    function getCounts() {
-      const counts = { all: ARTICLES.length };
-      for (const a of ARTICLES) counts[a.category] = (counts[a.category] || 0) + 1;
-      return counts;
-    }
-
-    function renderStats() {
-      const counts = getCounts();
-      document.getElementById("statsBar").innerHTML = CATEGORIES.map(c =>
-        `<div class="stat-pill"><span>${c.label}</span><strong>${counts[c.id] || 0} 則</strong></div>`
-      ).join("");
-    }
-
     function renderTabs() {
-      const counts = getCounts();
-      const tabsEl = document.getElementById("categoryTabs");
-      tabsEl.innerHTML = CATEGORIES.map(c =>
-        `<button type="button" class="tab-btn ${activeCategory === c.id ? "active" : ""}" data-cat="${c.id}">${c.label}<span class="tab-count">(${counts[c.id] || 0})</span></button>`
-      ).join("");
-      tabsEl.querySelectorAll(".tab-btn").forEach(btn => {
+      tabsEl.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const count = cat.id === "all" ? ITEMS.length : ITEMS.filter(i => i.cat === cat.id).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (activeCat === cat.id ? " active" : "");
+        btn.textContent = `${cat.label} (${count})`;
         btn.addEventListener("click", () => {
-          activeCategory = btn.dataset.cat;
+          activeCat = cat.id;
           renderTabs();
           renderGrid();
         });
+        tabsEl.appendChild(btn);
       });
     }
 
-    function createFallbackMarkup(article, catLabel) {
-      const footerNote = article.category === "print" ? "INSTAGRAM @SOFIASHEN" : `KEEDAN.COM · ${article.date}`;
-      return `<div class="card-fallback"><span class="fallback-label">${catLabel}</span><div class="fallback-title">${article.title}</div><span class="fallback-label">${footerNote}</span></div>`;
-    }
-
     function renderGrid() {
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = ARTICLES.filter(a => {
-        const matchCat = activeCategory === "all" || a.category === activeCategory;
-        const matchQuery = !q || a.title.toLowerCase().includes(q) || a.summary.toLowerCase().includes(q) || a.date.toLowerCase().includes(q);
-        return matchCat && matchQuery;
-      }).sort((a, b) => sortOrder === "desc" ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
+      const q = searchEl.value.trim().toLowerCase();
+      const sortMode = sortEl.value;
 
-      document.getElementById("resultMeta").textContent = `顯示「${catMap[activeCategory]?.label || "全部作品"}」共 ${filtered.length} 則項目`;
-      const gridEl = document.getElementById("articlesGrid");
-      if (!filtered.length) {
-        gridEl.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">找不到符合「${searchQuery}」的項目，試試其他關鍵字或切換分類。</div>`;
+      let list = ITEMS.filter(item => {
+        const matchCat = activeCat === "all" || item.cat === activeCat;
+        const matchQuery = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.url.toLowerCase().includes(q) ||
+          catMap[item.cat].toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      list = [...list].sort((a, b) => {
+        const aIsDate = /^\d{4}-\d{2}-\d{2}$/.test(a.date);
+        const bIsDate = /^\d{4}-\d{2}-\d{2}$/.test(b.date);
+        if (aIsDate && bIsDate) {
+          return sortMode === "newest"
+            ? b.date.localeCompare(a.date)
+            : a.date.localeCompare(b.date);
+        }
+        if (aIsDate !== bIsDate) return aIsDate ? -1 : 1;
+        return 0;
+      });
+
+      countEl.textContent = `目前顯示 ${list.length} 筆作品（總計 ${ITEMS.length} 筆：KEEDAN 50 篇 ＋ 紙本 IG 7 筆）`;
+
+      if (!list.length) {
+        gridEl.innerHTML = `<div class="empty-state">找不到符合「${q}」的作品，試試看其他關鍵字。</div>`;
         return;
       }
-      gridEl.innerHTML = filtered.map(article => {
-        const cat = catMap[article.category];
-        const fallback = createFallbackMarkup(article, cat.label);
-        const mediaHtml = article.image
-          ? `<img src="${article.image}" alt="${article.title.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.parentElement.innerHTML=this.dataset.fallback" data-fallback="${fallback.replace(/"/g, '&quot;')}" />`
-          : fallback;
-        const ctaText = article.category === "print" ? "前往 Instagram 查看" : "前往 KEEDAN 閱讀全文";
-        return `<a class="card" href="${article.url}" target="_blank" rel="noopener noreferrer"><div class="card-media">${mediaHtml}</div><div class="card-body"><div class="card-meta"><span class="badge ${cat.badgeClass}">${cat.label}</span><span class="card-date">${article.date}</span></div><h2 class="card-title">${article.title}</h2><p class="card-summary">${article.summary}</p><div class="card-footer"><span>${ctaText}</span><span>↗</span></div></div></a>`;
-      }).join("");
+
+      gridEl.innerHTML = list.map(item => `
+        <a class="card" href="${item.url}" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-top">
+              <span class="card-cat">${catMap[item.cat]}</span>
+              <span class="card-date">${item.date}</span>
+            </div>
+            <h2 class="card-title">${item.title}</h2>
+            <p class="card-slug">${item.url.replace(/^https?:\/\//, "").slice(0, 68)}${item.url.length > 76 ? "..." : ""}</p>
+          </div>
+          <span class="card-link">${item.cat === "print" ? "前往 Instagram 查看 ↗" : "閱讀完整文章 ↗"}</span>
+        </a>
+      `).join("");
     }
 
-    document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; renderGrid(); });
-    document.getElementById("sortSelect").addEventListener("change", e => { sortOrder = e.target.value; renderGrid(); });
-    renderStats();
+    searchEl.addEventListener("input", renderGrid);
+    sortEl.addEventListener("change", renderGrid);
+
     renderTabs();
     renderGrid();
   </script>
