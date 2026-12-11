@@ -10,18 +10,18 @@
   <style>
     :root, [data-theme="dark"] {
       --bg: #0e0e11;
-      --header-bg: linear-gradient(180deg, #16161b 0%, #0e0e11 100%);
       --sticky-bg: rgba(14, 14, 17, 0.88);
       --surface: #17171c;
       --surface-muted: #202027;
       --ink: #f4f4f5;
-      --ink-muted: #a1a1aa;
-      --ink-light: #71717a;
+      --ink-muted: #d4d4d8;
+      --ink-light: #a1a1aa;
       --border: #27272f;
       --border-hover: #3f3f4a;
       --accent: #7c3aed;
       --btn-primary-bg: #f4f4f5;
       --btn-primary-ink: #0e0e11;
+      --hero-overlay: linear-gradient(180deg, rgba(14, 14, 17, 0.48) 0%, rgba(14, 14, 17, 0.82) 55%, #0e0e11 100%);
       --cat-daily: #93c5fd; --cat-daily-bg: rgba(59, 130, 246, 0.14);
       --cat-guide: #5eead4; --cat-guide-bg: rgba(20, 184, 166, 0.14);
       --cat-brand: #fdba74; --cat-brand-bg: rgba(249, 115, 22, 0.14);
@@ -34,18 +34,18 @@
 
     [data-theme="light"] {
       --bg: #faf8f5;
-      --header-bg: linear-gradient(180deg, #ffffff 0%, #faf8f5 100%);
       --sticky-bg: rgba(250, 248, 245, 0.92);
       --surface: #ffffff;
       --surface-muted: #f2efe9;
       --ink: #18181b;
-      --ink-muted: #52525b;
+      --ink-muted: #3f3f46;
       --ink-light: #71717a;
       --border: #e4e0d8;
       --border-hover: #c9c2b5;
       --accent: #581c87;
       --btn-primary-bg: #18181b;
       --btn-primary-ink: #ffffff;
+      --hero-overlay: linear-gradient(180deg, rgba(250, 248, 245, 0.55) 0%, rgba(250, 248, 245, 0.88) 58%, #faf8f5 100%);
       --cat-daily: #1e40af; --cat-daily-bg: #eff6ff;
       --cat-guide: #0f766e; --cat-guide-bg: #f0fdfa;
       --cat-brand: #9a3412; --cat-brand-bg: #fff7ed;
@@ -66,11 +66,40 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
     .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* 4-Photo Collage Banner */
     header {
+      position: relative;
+      overflow: hidden;
       border-bottom: 1px solid var(--border);
-      background: var(--header-bg);
       padding: 48px 0 38px;
     }
+    .banner-collage {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      z-index: 0;
+    }
+    .banner-collage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.92) contrast(1.04);
+    }
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--hero-overlay);
+      z-index: 1;
+    }
+    header .container {
+      position: relative;
+      z-index: 2;
+    }
+
     .header-meta-row {
       display: flex; justify-content: space-between; align-items: center;
       gap: 12px; margin-bottom: 14px;
@@ -92,12 +121,12 @@
     }
     .hero-title {
       font-family: 'Playfair Display', 'Noto Sans TC', serif;
-      font-size: clamp(32px, 5vw, 48px); font-weight: 600;
+      font-size: clamp(34px, 5vw, 52px); font-weight: 600;
       letter-spacing: -0.02em; line-height: 1.15;
     }
     .hero-role {
       margin-top: 8px;
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 600;
       color: var(--accent);
     }
@@ -233,6 +262,7 @@
     }
     footer a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
     @media (max-width: 680px) {
+      .banner-collage { grid-template-columns: repeat(2, 1fr); }
       .search-sort { max-width: 100%; width: 100%; }
       .grid { grid-template-columns: 1fr; }
     }
@@ -240,6 +270,14 @@
 </head>
 <body>
   <header>
+    <div class="banner-collage" aria-hidden="true">
+      <img src="IMG_6035.JPG" alt="" data-base="IMG_6035" />
+      <img src="IMG_5204.jpg" alt="" data-base="IMG_5204" />
+      <img src="IMG_5347.jpg" alt="" data-base="IMG_5347" />
+      <img src="IMG_3478.jpg" alt="" data-base="IMG_3478" />
+    </div>
+    <div class="banner-overlay" aria-hidden="true"></div>
+
     <div class="container">
       <div class="header-meta-row">
         <div class="eyebrow">KEEDAN.COM · Editorial Portfolio</div>
@@ -291,6 +329,19 @@
   </footer>
 
   <script>
+    // 自動嘗試不同大小寫與 jpeg/jpg 副檔名
+    document.querySelectorAll(".banner-collage img").forEach(img => {
+      const exts = ["jpg", "jpeg", "JPG", "JPEG"];
+      let idx = 0;
+      img.addEventListener("error", () => {
+        if (idx < exts.length) {
+          img.src = `${img.dataset.base}.${exts[idx++]}`;
+        } else {
+          img.style.display = "none";
+        }
+      });
+    });
+
     const CATEGORIES = [
       { id: "all", label: "全部作品" },
       { id: "daily", label: "穿搭｜起點日著", badgeClass: "badge-daily" },
